@@ -1,0 +1,35 @@
+{
+  "tool": "scout_new_tokens",
+  "args": {
+    "query": "base",
+    "max_age_minutes": 60,
+    "limit": 5
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "host": "api.dexscreener.com",
+        "path": "/latest/dex/search?q=base"
+      },
+      "reply": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "pairs": []
+        }
+      }
+    }
+  ],
+  "expect": {
+    "data": {
+      "count": 0,
+      "query": "base",
+      "max_age_minutes": 60,
+      "tokens": [],
+      "discovery_limit": "DexScreener search results are a sample, not a complete new-pair feed."
+    }
+  }
+}

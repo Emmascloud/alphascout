@@ -1,6 +1,15 @@
-[app]
-name         = "alphascout"
-display_name = "AlphaScout"
-platform     = "community"
-git          = "https://github.com/Emmascloud/alphascout.git"
-public       = true
+# SDK 8 project manifest. Replace publisher after `aomi build whoami`.
+[project]
+publisher = "REPLACE_WITH_BUILDER_PUBLISHER"
+
+[[packages]]
+path = "packages/alphascout"
+
+[[agents]]
+name = "alphascout"
+display_name = "AlphaScout AI"
+voice = "agents/alphascout.md"
+extends = "aomi/main"
+packages = ["REPLACE_WITH_BUILDER_PUBLISHER/alphascout"]
+model_cost = "builder"
+audience = "public"

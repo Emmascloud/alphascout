@@ -1,0 +1,28 @@
+{
+  "tool": "high_conviction_picks",
+  "args": {
+    "query": "base",
+    "max_age_minutes": 360
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "host": "api.dexscreener.com",
+        "path": "/latest/dex/search?q=base"
+      },
+      "reply": {
+        "status": 503,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "error": "fixture upstream unavailable"
+        }
+      }
+    }
+  ],
+  "expect": {
+    "error": "dexscreener_status"
+  }
+}

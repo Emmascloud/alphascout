@@ -1,0 +1,28 @@
+{
+  "tool": "analyze_token",
+  "args": {
+    "chain_id": "base",
+    "pair_address": "0xabc"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "host": "api.dexscreener.com",
+        "path": "/latest/dex/pairs/base/0xabc"
+      },
+      "reply": {
+        "status": 503,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "error": "fixture upstream unavailable"
+        }
+      }
+    }
+  ],
+  "expect": {
+    "error": "dexscreener_status"
+  }
+}
