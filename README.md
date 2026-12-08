@@ -1,85 +1,59 @@
-# AlphaScout
+# AlphaScout — Aomi SDK 8 Crypto Intelligence Agent
 
-**Live Web3 token launch intelligence — built on Aomi.**
+AlphaScout discovers recent token pairs, summarizes live DexScreener market data, evaluates observable market-risk signals, and prepares structured research briefs. The Aomi-native entry point is the SDK 8 package under `packages/alphascout/`, connected to the `alphascout` agent in the root `aomi.toml`.
 
-AlphaScout scans Dexscreener for newly-created token pairs, scores each one against heuristic risk signals, and delivers structured research reports and investment pitches. It runs as an Aomi community app, meaning the Aomi LLM drives the conversation while AlphaScout's tools supply the live on-chain market data.
+The legacy Rust/Axum backend, Telegram bot, static UI and original market-analysis source are retained for compatibility while the Aomi integration is migrated.
 
-> Not financial advice. AlphaScout is a research starting point, not a trading signal.
+## SDK 8 setup
 
----
+Prerequisites: Node.js/npm, Aomi SDK 8 CLI v2, Rust, and the `wasm32-wasip2` target.
 
-## What it does
+```sh
+npm install -g @aomi-labs/cli@2
+rustup target add wasm32-wasip2
 
-- **Scouts new launches** — finds token pairs created in the last 30 minutes to 24 hours across any chain (Base, Ethereum, Solana, etc.)
-- **Risk-scores each token** — liquidity depth, pair age, volume/liquidity ratio, buy/sell skew, short-term volatility
-- **Prepares a pitch** — structured investment-thesis-style writeup with a manual diligence checklist for what AlphaScout cannot verify automatically (contract ownership, holder concentration, LP lock)
-- **Surfaces high-conviction picks** — filters recent launches by liquidity depth to show the strongest signals first
+# Authenticate with the builder key created in Aomi Staging.
+export AOMI_BUILDER_KEY='set-this-in-your-private-shell'
+export AOMI_BUILD_URL=https://staging.aomi.build
 
-## Live demo
-
-**Web UI:** https://emmascloud.github.io/alphascout/
-
-Open it, hit SCAN, and see live token launches with risk tiers and full pitch panels — no setup required.
-
-## Target users
-
-Crypto researchers and degens who want to spot new token launches early, get a quick risk read, and know exactly what to verify before going further. Not for passive investors — for active researchers who do their own diligence.
-
----
-
-## Aomi integration
-
-AlphaScout is built as an Aomi SDK plugin (`cdylib` + `rlib`). Four tools are registered:
-
-| Tool | What it does |
-|------|-------------|
-| `scout_new_tokens` | Scan for newly-created pairs, age-filtered, risk-scored |
-| `analyze_token` | Deep-dive report on one specific pair |
-| `pitch_token` | Investment-thesis pitch with diligence checklist |
-| `high_conviction_picks` | Filtered scan — strongest recent launches by liquidity |
-
-The Aomi LLM routes user questions to the right tool and formats the structured JSON into natural-language reports. AlphaScout supplies the live data; Aomi supplies the conversational interface.
-
----
-
-## Stack
-
-- **Rust** — Aomi SDK plugin (`aomi-sdk = "0.1.20"`), Axum backend
-- **Dexscreener API** — live token pair data, free public endpoint
-- **Node.js** — Telegram bot (optional interface)
-- **HTML/JS** — standalone web UI, no build step, deployable anywhere
-
-## Run locally
-
-```bash
-# Build everything
-cargo build
-
-# Start the backend (port 8000)
-cargo run -p alphascout-backend
-
-# Test the API
-curl -X POST http://localhost:8000/chat \
-  -H "Content-Type: application/json" \
-  -d '{"message": "scout new tokens"}'
+aomi build whoami
 ```
 
-## Risk model — what it checks and what it doesn't
+Use the publisher slug returned by `aomi build whoami` to replace both `REPLACE_WITH_BUILDER_PUBLISHER` placeholders in `aomi.toml`. Never commit the builder key.
 
-AlphaScout's heuristic risk tier is built from market data only:
+## Validate
 
-✅ Liquidity depth (USD)  
-✅ Pair age (minutes since creation)  
-✅ 24h volume vs liquidity ratio (wash-trading signal)  
-✅ Buy/sell transaction skew  
-✅ Short-term price volatility (1h move)  
+```sh
+aomi build doctor
+aomi build test
+cargo test --manifest-path packages/alphascout/Cargo.toml
+```
 
-❌ Contract ownership / renouncement — requires on-chain RPC  
-❌ Token holder concentration — requires holder API  
-❌ LP lock status — requires lock contract verification  
+## Publish and promote
 
-The `pitch_token` tool always returns a diligence checklist of the unverified items. AlphaScout is explicit about what it doesn't know.
+Publish the package before the agent that depends on it:
 
----
+```sh
+aomi build publish --package alphascout --promote
+aomi build publish --agent alphascout --promote
+```
 
-Built for the [Aomi Early Forge](https://aomi.dev) program.
+Review `aomi build --help` and `aomi build whoami` against the installed CLI before publication. Releases are immutable; promotion makes the selected release live.
+
+## Aomi tools
+
+- `scout_new_tokens` — search DexScreener and filter the returned sample by pair age.
+- `analyze_token` — detailed market metrics and heuristic risk read for a pair.
+- `pitch_token` — research brief and due-diligence checklist.
+- `high_conviction_picks` — relative ranking by heuristic risk tier and liquidity.
+
+## Data limitations
+
+The new-launch scanner uses DexScreener's search endpoint, sorts the returned sample by pair creation timestamp, and filters it. It is not a complete new-pair firehose. Risk scoring uses observable market data only. It does not verify contract ownership, holder concentration, LP lock, deployer history, honeypot behavior, taxes or blacklist logic. AlphaScout is a research tool, not financial advice or a trading signal.
+
+## Legacy services
+
+- `backend/` — existing Axum backend.
+- `apps/telegram-bot/` — existing Telegram interface.
+- `assets/` — existing web UI and screenshots.
+- `crates/alphascout-agent/` — legacy Aomi dynamic-plugin implementation, retained during migration.

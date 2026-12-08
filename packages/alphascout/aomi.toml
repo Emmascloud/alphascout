@@ -1,0 +1,10 @@
+[package]
+name = "alphascout"
+display_name = "AlphaScout Crypto Intelligence"
+description = "Discover and analyze recent token pairs using live DexScreener market data across supported chains."
+version = "1.0.0"
+engine = "^1.0"
+skills = [{ id = "alphascout", path = "skills/alphascout.md", description = "Load when discovering new token launches, analyzing a token pair, or preparing a crypto research brief." }]
+
+[network]
+hosts = ["api.dexscreener.com"]

@@ -1,6 +1,15 @@
-[app]
-name         = "alphascout"
-display_name = "AlphaScout"
-platform     = "community"
-git          = "https://github.com/Emmascloud/alphascout.git"
-public       = true
+[project]
+publisher = "emmascloud"
+
+[[packages]]
+path = "packages/alphascout"
+
+[[agents]]
+name = "alphascout"
+display_name = "AlphaScout AI"
+voice = "agents/alphascout.md"
+chains = ["evm", "svm"]
+extends = "aomi/main"
+packages = ["emmascloud/alphascout"]
+model_cost = "builder"
+audience = "public"

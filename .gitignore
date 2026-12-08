@@ -6,3 +6,11 @@ coverage/
 .aomi/
 target/
 Cargo.lock
+
+# Aomi Build credentials and local secrets
+.env
+.env.*
+!.env.example
+.aomi/
+target/
+dist/
