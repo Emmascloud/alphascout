@@ -10,7 +10,8 @@
       "request": {
         "method": "GET",
         "host": "api.dexscreener.com",
-        "path": "/latest/dex/search?q=base"
+        "path": "/latest/dex/search",
+        "raw_query": "q=base"
       },
       "reply": {
         "status": 200,

@@ -1,6 +1,5 @@
-# SDK 8 project manifest. Replace publisher after `aomi build whoami`.
 [project]
-publisher = "REPLACE_WITH_BUILDER_PUBLISHER"
+publisher = "emmascloud"
 
 [[packages]]
 path = "packages/alphascout"
@@ -9,7 +8,8 @@ path = "packages/alphascout"
 name = "alphascout"
 display_name = "AlphaScout AI"
 voice = "agents/alphascout.md"
+chains = ["evm", "svm"]
 extends = "aomi/main"
-packages = ["REPLACE_WITH_BUILDER_PUBLISHER/alphascout"]
+packages = ["emmascloud/alphascout"]
 model_cost = "builder"
 audience = "public"
